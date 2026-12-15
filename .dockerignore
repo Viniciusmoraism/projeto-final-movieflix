@@ -1,0 +1,14 @@
+target/
+.git/
+.gitignore
+.idea/
+.vscode/
+*.iml
+
+README.md
+HISTORICO_IMPLEMENTACAO.md
+PLANEJAMENTO.md
+image.png
+
+Dockerfile
+compose.yaml

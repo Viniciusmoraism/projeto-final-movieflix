@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:16
+    container_name: movieflix-db
+    environment:
+      POSTGRES_DB: movieflix
+      POSTGRES_USER: movieflix
+      POSTGRES_PASSWORD: movieflix
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U movieflix -d movieflix"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: movieflix-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/movieflix
+      DB_USER: movieflix
+      DB_PASSWORD: movieflix
+    expose:
+      - "8080"
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: movieflix-nginx
+    depends_on:
+      - app
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "8080:80"
+
+volumes:
+  postgres_data:

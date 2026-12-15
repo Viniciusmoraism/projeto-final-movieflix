@@ -1,0 +1,311 @@
+# HISTORICO_IMPLEMENTACAO — MovieFlix Analytics
+
+## Instruções de uso
+Este documento é um modelo de registro por etapa. Preencha uma seção por etapa executada, sem marcar etapas futuras como concluídas antecipadamente.
+
+## Modelo por etapa
+
+### Etapa: [numero e nome da etapa]
+- Data: [AAAA-MM-DD]
+- Arquivos criados ou modificados:
+  - [arquivo/caminho 1]
+  - [arquivo/caminho 2]
+- Funcionalidades implementadas:
+  - [descricao objetiva 1]
+  - [descricao objetiva 2]
+- Testes executados e resultados:
+  - [teste 1] -> [resultado]
+  - [teste 2] -> [resultado]
+- Problemas encontrados:
+  - [problema 1]
+  - [problema 2]
+- Pendencias:
+  - [pendencia 1]
+  - [pendencia 2]
+
+---
+
+## Registro das 10 etapas (template)
+
+### Etapa 1: Estrutura inicial Spring Boot
+- Data: [2026-12-15]
+- Arquivos criados ou modificados:
+  - [pom.xml](pom.xml)
+  - [.gitignore](.gitignore)
+  - [src/main/java/com/ada/movieflix/MovieflixApplication.java](src/main/java/com/ada/movieflix/MovieflixApplication.java)
+  - [src/main/resources/application.properties](src/main/resources/application.properties)
+  - [src/main/java/com/ada/movieflix/controller/package-info.java](src/main/java/com/ada/movieflix/controller/package-info.java)
+  - [src/main/java/com/ada/movieflix/service/package-info.java](src/main/java/com/ada/movieflix/service/package-info.java)
+  - [src/main/java/com/ada/movieflix/repository/package-info.java](src/main/java/com/ada/movieflix/repository/package-info.java)
+  - [src/main/java/com/ada/movieflix/entity/package-info.java](src/main/java/com/ada/movieflix/entity/package-info.java)
+  - [src/main/java/com/ada/movieflix/dto/package-info.java](src/main/java/com/ada/movieflix/dto/package-info.java)
+  - [src/main/java/com/ada/movieflix/exception/package-info.java](src/main/java/com/ada/movieflix/exception/package-info.java)
+  - [src/main/java/com/ada/movieflix/etl/package-info.java](src/main/java/com/ada/movieflix/etl/package-info.java)
+  - [src/test/java/com/ada/movieflix/MovieflixApplicationTests.java](src/test/java/com/ada/movieflix/MovieflixApplicationTests.java)
+- Funcionalidades implementadas:
+  - Projeto Maven inicializado com GroupId com.ada, ArtifactId movieflix e package base com.ada.movieflix.
+  - Configurado Spring Boot 3.x compativel com Java 17 no pom.xml.
+  - Dependencias iniciais adicionadas conforme planejamento: Spring Web, Spring Data JPA, Spring Boot Actuator, Spring Validation, PostgreSQL Driver e Spring Boot Test.
+  - Classe principal MovieflixApplication criada.
+  - application.properties inicial criado apenas com spring.application.name=movieflix.
+  - Estrutura inicial de pacotes criada: controller, service, repository, entity, dto, exception e etl.
+  - Estrutura inicial de testes criada com classe MovieflixApplicationTests.
+  - Arquivo .gitignore inicial criado.
+- Testes executados e resultados:
+  - Maven/testes automatizados: NAO EXECUTADOS (conforme orientacao da etapa).
+- Problemas encontrados:
+  - Nenhum bloqueio tecnico durante a criacao estrutural.
+- Pendencias:
+  - Validar estrutura criada com revisao da etapa.
+  - Validar compatibilidade final das dependencias com Java 17 via Maven quando houver autorizacao.
+  - Nao ha implementacao de endpoints, conexao PostgreSQL, Docker, Nginx ou ETL nesta etapa por escopo.
+
+### Etapa 2: API REST
+- Data: [2026-12-15]
+- Arquivos criados ou modificados:
+  - [src/main/java/com/ada/movieflix/entity/Filme.java](src/main/java/com/ada/movieflix/entity/Filme.java)
+  - [src/main/java/com/ada/movieflix/entity/Usuario.java](src/main/java/com/ada/movieflix/entity/Usuario.java)
+  - [src/main/java/com/ada/movieflix/entity/Avaliacao.java](src/main/java/com/ada/movieflix/entity/Avaliacao.java)
+  - [src/main/java/com/ada/movieflix/repository/FilmeRepository.java](src/main/java/com/ada/movieflix/repository/FilmeRepository.java)
+  - [src/main/java/com/ada/movieflix/repository/UsuarioRepository.java](src/main/java/com/ada/movieflix/repository/UsuarioRepository.java)
+  - [src/main/java/com/ada/movieflix/repository/AvaliacaoRepository.java](src/main/java/com/ada/movieflix/repository/AvaliacaoRepository.java)
+  - [src/main/java/com/ada/movieflix/dto/FilmeRequestDto.java](src/main/java/com/ada/movieflix/dto/FilmeRequestDto.java)
+  - [src/main/java/com/ada/movieflix/dto/FilmeResponseDto.java](src/main/java/com/ada/movieflix/dto/FilmeResponseDto.java)
+  - [src/main/java/com/ada/movieflix/dto/UsuarioRequestDto.java](src/main/java/com/ada/movieflix/dto/UsuarioRequestDto.java)
+  - [src/main/java/com/ada/movieflix/dto/UsuarioResponseDto.java](src/main/java/com/ada/movieflix/dto/UsuarioResponseDto.java)
+  - [src/main/java/com/ada/movieflix/dto/AvaliacaoRequestDto.java](src/main/java/com/ada/movieflix/dto/AvaliacaoRequestDto.java)
+  - [src/main/java/com/ada/movieflix/dto/AvaliacaoResponseDto.java](src/main/java/com/ada/movieflix/dto/AvaliacaoResponseDto.java)
+  - [src/main/java/com/ada/movieflix/dto/ErrorResponseDto.java](src/main/java/com/ada/movieflix/dto/ErrorResponseDto.java)
+  - [src/main/java/com/ada/movieflix/service/FilmeService.java](src/main/java/com/ada/movieflix/service/FilmeService.java)
+  - [src/main/java/com/ada/movieflix/service/UsuarioService.java](src/main/java/com/ada/movieflix/service/UsuarioService.java)
+  - [src/main/java/com/ada/movieflix/service/AvaliacaoService.java](src/main/java/com/ada/movieflix/service/AvaliacaoService.java)
+  - [src/main/java/com/ada/movieflix/controller/FilmeController.java](src/main/java/com/ada/movieflix/controller/FilmeController.java)
+  - [src/main/java/com/ada/movieflix/controller/UsuarioController.java](src/main/java/com/ada/movieflix/controller/UsuarioController.java)
+  - [src/main/java/com/ada/movieflix/controller/AvaliacaoController.java](src/main/java/com/ada/movieflix/controller/AvaliacaoController.java)
+  - [src/main/java/com/ada/movieflix/controller/FilmeAvaliacaoController.java](src/main/java/com/ada/movieflix/controller/FilmeAvaliacaoController.java)
+  - [src/main/java/com/ada/movieflix/exception/ResourceNotFoundException.java](src/main/java/com/ada/movieflix/exception/ResourceNotFoundException.java)
+  - [src/main/java/com/ada/movieflix/exception/BusinessValidationException.java](src/main/java/com/ada/movieflix/exception/BusinessValidationException.java)
+  - [src/main/java/com/ada/movieflix/exception/GlobalExceptionHandler.java](src/main/java/com/ada/movieflix/exception/GlobalExceptionHandler.java)
+  - [src/test/java/com/ada/movieflix/service/FilmeServiceTest.java](src/test/java/com/ada/movieflix/service/FilmeServiceTest.java)
+  - [src/test/java/com/ada/movieflix/service/AvaliacaoServiceTest.java](src/test/java/com/ada/movieflix/service/AvaliacaoServiceTest.java)
+- Funcionalidades implementadas:
+  - Implementadas entidades JPA Filme, Usuario e Avaliacao com relacionamento de Avaliacao para Filme e Usuario.
+  - Implementados repositories Spring Data JPA para Filme, Usuario e Avaliacao.
+  - Implementados DTOs de entrada e saida para nao expor entidades JPA diretamente nas respostas.
+  - Implementados services com regras de negocio para cadastro e consulta.
+  - Implementadas validacoes com Jakarta Validation nos DTOs.
+  - Regra de nota entre 1 e 5 aplicada via validacao e regra de servico.
+  - Validacao de existencia de Filme e Usuario antes de criar Avaliacao.
+  - Implementado tratamento global de excecoes com retorno 400 e 404.
+  - Endpoints implementados:
+    - POST /filmes
+    - GET /filmes
+    - GET /filmes/{id}
+    - POST /usuarios
+    - GET /usuarios
+    - POST /avaliacoes
+    - GET /avaliacoes
+    - GET /filmes/{id}/avaliacoes
+  - Retorno HTTP 201 para endpoints de cadastro implementado via ResponseEntity.created(...).
+- Testes executados e resultados:
+  - Testes unitarios criados para regras principais (FilmeService e AvaliacaoService): NAO EXECUTADOS (conforme orientacao da etapa).
+- Problemas encontrados:
+  - Nenhum bloqueio tecnico durante a implementacao da etapa.
+- Pendencias:
+  - Validar compilacao e comportamento dos endpoints com execucao Maven quando houver autorizacao.
+  - Validar respostas de erro e codigos HTTP em testes de integracao.
+  - Pendencia da Etapa 1 permanece: validacao final via Maven ainda nao concluida.
+  - Nao houve configuracao de PostgreSQL nesta etapa por escopo; validacao completa de persistencia fica para Etapa 3.
+
+### Etapa 3: PostgreSQL
+- Data: [2026-12-15]
+- Arquivos criados ou modificados:
+  - [src/main/resources/application.properties](src/main/resources/application.properties)
+- Funcionalidades implementadas:
+  - Configurada integracao da aplicacao com PostgreSQL via Spring Data JPA.
+  - Configuradas variaveis de ambiente para conexao: DB_URL, DB_USER e DB_PASSWORD.
+  - Configurado driver PostgreSQL (org.postgresql.Driver).
+  - Configurada persistencia JPA com Hibernate para PostgreSQL (dialect e ddl-auto).
+  - Mantidas regras de relacionamento e constraints do modelo de entidades implementado na etapa anterior (Avaliacao -> Filme e Usuario com FKs obrigatorias).
+- Testes executados e resultados:
+  - Maven/testes automatizados: NAO EXECUTADOS (conforme orientacao da etapa).
+- Problemas encontrados:
+  - Nenhum bloqueio tecnico durante a configuracao.
+- Pendencias:
+  - Validar conexao real com PostgreSQL executando a aplicacao quando houver autorizacao.
+  - Validar persistencia dos endpoints de filmes, usuarios e avaliacoes com banco ativo.
+  - Validar criacao/atualizacao de esquema conforme comportamento do ddl-auto no ambiente de desenvolvimento.
+  - Nao foi criada configuracao Docker nesta etapa para evitar antecipacao da Etapa 4.
+
+### Etapa 4: Docker e Docker Compose
+- Data: [2026-12-15]
+- Arquivos criados ou modificados:
+  - [Dockerfile](Dockerfile)
+  - [.dockerignore](.dockerignore)
+  - [compose.yaml](compose.yaml)
+- Funcionalidades implementadas:
+  - Criado Dockerfile multi-stage com etapa de build Maven e imagem final Java 17 JRE.
+  - Configurado build da aplicacao no Dockerfile com geracao do artefato movieflix-0.0.1-SNAPSHOT.jar.
+  - Criado arquivo .dockerignore para reduzir contexto de build.
+  - Criado compose.yaml com servicos PostgreSQL 16 e Spring Boot.
+  - Configurada comunicacao entre app e banco no compose via DB_URL, DB_USER e DB_PASSWORD, reutilizando o padrao da Etapa 3.
+  - Configurado volume persistente postgres_data para dados do PostgreSQL.
+  - Configurado healthcheck do PostgreSQL com pg_isready.
+  - Configurado depends_on do servico app aguardando db saudavel.
+- Testes executados e resultados:
+  - Maven/testes automatizados: NAO EXECUTADOS (conforme orientacao da etapa).
+  - Docker/build/execucao: NAO EXECUTADOS (conforme orientacao da etapa).
+- Problemas encontrados:
+  - Nenhum bloqueio tecnico durante a criacao dos arquivos de infraestrutura.
+- Pendencias:
+  - Validar build da imagem da aplicacao com Docker.
+  - Validar inicializacao do compose com servicos app e db.
+  - Validar healthcheck do banco e dependencia app -> db.
+  - Validar comunicacao aplicacao/banco e persistencia apos reinicializacao de containers.
+  - Integracao com Nginx permanece para Etapa 5 (nao antecipada).
+
+### Etapa 5: Nginx
+- Data: [2026-12-15]
+- Arquivos criados ou modificados:
+  - [nginx.conf](nginx.conf)
+  - [compose.yaml](compose.yaml)
+- Funcionalidades implementadas:
+  - Criado arquivo nginx.conf para atuar como proxy reverso.
+  - Configurado encaminhamento de requisicoes HTTP para app:8080.
+  - Configurado servico nginx no Docker Compose reutilizando a estrutura existente da Etapa 4.
+  - Configurada exposicao externa da aplicacao na porta 8080 via Nginx (8080:80).
+  - Ajustado servico app no compose para exposicao interna da porta 8080 (sem publicacao direta em host), permitindo acesso atraves do proxy.
+- Testes executados e resultados:
+  - Maven/testes automatizados: NAO EXECUTADOS (conforme orientacao da etapa).
+  - Docker/build/execucao: NAO EXECUTADOS (conforme orientacao da etapa).
+- Problemas encontrados:
+  - Nenhum bloqueio tecnico durante a configuracao.
+- Pendencias:
+  - Validar acesso aos endpoints /filmes via Nginx.
+  - Validar cadastro de filme via Nginx.
+  - Validar endpoint /actuator/health via Nginx.
+  - Validar comunicacao completa entre nginx -> app -> db com containers em execucao.
+
+### Etapa 6: GitHub Actions e Docker Hub
+- Data: [2026-12-15]
+- Arquivos criados ou modificados:
+  - [.github/workflows/ci-cd.yml](.github/workflows/ci-cd.yml)
+- Funcionalidades implementadas:
+  - Criado workflow de CI/CD com gatilhos para pull_request e push na branch main.
+  - Implementadas etapas de pipeline para validacao integrada: checkout, setup Java 17, provisionamento de PostgreSQL de servico para Maven verify, Docker build, inicializacao da stack com Docker Compose, smoke test em /actuator/health, validacao de endpoints REST, execucao de ETL, validacoes de DW e Data Mart, login no Docker Hub e push da imagem.
+  - Workflow configurado para iniciar integracao completa via Docker Compose com PostgreSQL, Spring Boot e Nginx.
+  - Adicionada validacao de endpoints REST com verificacao de status HTTP e respostas para cadastro e consulta de filmes, usuarios e avaliacoes.
+  - Adicionada execucao do ETL no pipeline usando CSVs do Data Lake via MovieflixEtlRunner.
+  - Adicionadas validacoes de DW com checagem de carga e integridade referencial em dw.avaliacoes.
+  - Adicionadas validacoes de Data Mart com execucao de mart.sql, consultas.sql e verificacao das cinco views analiticas.
+  - Adicionado registro de evidencias em logs, resumo da execucao (GITHUB_STEP_SUMMARY) e upload de artefatos do pipeline.
+  - Publicacao da imagem restrita a push na branch main.
+  - Configurados secrets esperados para publicacao: DOCKERHUB_USER e DOCKERHUB_TOKEN.
+  - Pipeline de pull request executa validacoes sem publicacao de imagem.
+- Testes executados e resultados:
+  - Execucao local: NAO EXECUTADA (conforme orientacao da etapa).
+  - Execucao remota no GitHub Actions: PENDENTE (aguardando push/PR no repositorio remoto).
+- Problemas encontrados:
+  - Nenhum bloqueio tecnico durante a implementacao do workflow.
+- Pendencias:
+  - Validar execucao real do pipeline no GitHub Actions.
+  - Validar smoke test remoto via Nginx em /actuator/health e checks REST completos.
+  - Validar execucao real do ETL e checagens de DW/Data Mart no runner do GitHub Actions.
+  - Validar geracao dos artefatos de evidencia e consistencia dos logs publicados no workflow.
+  - Validar login e push da imagem no Docker Hub em push para main.
+  - Validar disponibilidade dos secrets DOCKERHUB_USER e DOCKERHUB_TOKEN no repositorio.
+
+### Etapa 7: Data Lake
+- Data: [2026-12-15]
+- Arquivos criados ou modificados:
+  - [data-lake/movies.csv](data-lake/movies.csv)
+  - [data-lake/users.csv](data-lake/users.csv)
+  - [data-lake/ratings.csv](data-lake/ratings.csv)
+- Funcionalidades implementadas:
+  - Criada a estrutura Data Lake com arquivos CSV de dados brutos conforme planejamento.
+  - Definido movies.csv com colunas id, titulo, genero e ano, consistente com a entidade Filme.
+  - Definido users.csv com colunas id, nome, idade e pais, consistente com a entidade Usuario.
+  - Definido ratings.csv com colunas id, movie_id, user_id, nota e data_avaliacao, consistente com a entidade Avaliacao.
+  - Dados preenchidos com valores ficticios (sem dados pessoais reais) e volume suficiente para analises.
+  - Integridade referencial preservada: todos os movie_id e user_id em ratings.csv apontam para IDs existentes em movies.csv e users.csv.
+  - Campo nota mantido no intervalo de 1 a 5 em todos os registros.
+- Testes executados e resultados:
+  - Testes/validacoes automatizadas: NAO EXECUTADOS (conforme orientacao da etapa).
+- Problemas encontrados:
+  - Nenhum bloqueio tecnico durante a criacao dos CSVs.
+- Pendencias:
+  - Validar leitura dos CSVs no processo ETL da Etapa 8.
+  - Validar contagens e consistencia referencial com checagens automatizadas na execucao do ETL.
+  - Validar aderencia das consultas analiticas da Etapa 9 com os dados gerados.
+
+### Etapa 8: ETL e Data Warehouse
+- Data: [2026-12-15]
+- Arquivos criados ou modificados:
+  - [sql/warehouse.sql](sql/warehouse.sql)
+  - [src/main/java/com/ada/movieflix/etl/MovieflixEtlRunner.java](src/main/java/com/ada/movieflix/etl/MovieflixEtlRunner.java)
+  - [src/main/java/com/ada/movieflix/etl/MovieflixEtlService.java](src/main/java/com/ada/movieflix/etl/MovieflixEtlService.java)
+  - [src/main/java/com/ada/movieflix/etl/EtlReport.java](src/main/java/com/ada/movieflix/etl/EtlReport.java)
+- Funcionalidades implementadas:
+  - Implementado ETL em Java com JDBC para leitura dos CSVs em data-lake e carga no PostgreSQL.
+  - Implementada leitura de movies.csv, users.csv e ratings.csv com validacao de colunas obrigatorias e conversao de tipos.
+  - Implementado tratamento de registros invalidos com descarte controlado e registro de avisos de validacao.
+  - Implementada deduplicacao por ID em memoria para filmes, usuarios e avaliacoes durante a leitura.
+  - Implementada preservacao de relacionamentos: avaliacoes so sao carregadas quando movie_id e user_id existem no conjunto valido do Data Lake.
+  - Implementada carga idempotente no DW com UPSERT (ON CONFLICT) para evitar duplicacoes indevidas em reexecucoes.
+  - Criado script sql/warehouse.sql com schema dw, tabelas dw.filmes, dw.usuarios e dw.avaliacoes, com chaves primarias, estrangeiras e indices.
+  - Implementada classe executavel MovieflixEtlRunner para execucao reproduzivel do ETL com configuracao por variaveis de ambiente (DB_URL, DB_USER, DB_PASSWORD e DATA_LAKE_DIR).
+- Testes executados e resultados:
+  - Execucoes e testes: NAO EXECUTADOS (conforme orientacao da etapa).
+- Problemas encontrados:
+  - Nenhum bloqueio tecnico durante a implementacao.
+- Pendencias:
+  - Validar execucao real do ETL contra PostgreSQL ativo.
+  - Validar contagens finais carregadas em dw.filmes, dw.usuarios e dw.avaliacoes.
+  - Validar integridade referencial no DW apos a carga.
+  - Validar comportamento de reexecucao do ETL para confirmar ausencia de duplicacoes indevidas.
+
+### Etapa 9: Data Mart e consultas analiticas
+- Data: [2026-12-15]
+- Arquivos criados ou modificados:
+  - [sql/mart.sql](sql/mart.sql)
+  - [sql/consultas.sql](sql/consultas.sql)
+- Funcionalidades implementadas:
+  - Criado schema mart para camada de consumo analitico.
+  - Implementada view mart.top10_filmes_por_genero (Top 10 filmes mais bem avaliados por genero).
+  - Implementada view mart.nota_media_por_faixa_etaria (nota media por faixa etaria).
+  - Implementada view mart.quantidade_avaliacoes_por_pais (quantidade de avaliacoes por pais).
+  - Implementada view mart.cinco_filmes_mais_populares (cinco filmes mais populares por quantidade de avaliacoes).
+  - Implementada view mart.generos_com_melhores_avaliacoes (generos com melhores medias).
+  - Criado sql/consultas.sql com consultas de verificacao para todas as views do Data Mart.
+  - Regras de implementacao atendidas: uso de dados do DW, JOIN, GROUP BY, COUNT e AVG, ordenacao de resultados e tratamento de situacoes sem avaliacao com LEFT JOIN e COALESCE.
+- Testes executados e resultados:
+  - Execucoes e validacoes: NAO EXECUTADAS (conforme orientacao da etapa).
+- Problemas encontrados:
+  - Nenhum bloqueio tecnico durante a implementacao.
+- Pendencias:
+  - Executar scripts mart.sql e consultas.sql no PostgreSQL.
+  - Validar coerencia dos resultados retornados por cada view com os dados do DW.
+  - Confirmar ordenacao e limites esperados (Top 10 por genero e Top 5 populares).
+  - Validar comportamento em cenarios com ausencia de avaliacoes.
+
+### Etapa 10: Documentacao e validacao final
+- Data: [2026-12-15]
+- Arquivos criados ou modificados:
+  - [README.md](README.md)
+- Funcionalidades implementadas:
+  - README criado com apresentacao do MovieFlix e objetivos do projeto.
+  - Documentadas tecnologias utilizadas, arquitetura operacional e arquitetura analitica.
+  - Documentada estrutura de pastas do repositorio.
+  - Documentadas instrucoes de execucao (local e stack conteinerizada).
+  - Documentados endpoints disponiveis e exemplos JSON para filmes, usuarios e avaliacoes.
+  - Documentadas secoes de Docker Compose, Nginx, GitHub Actions e Docker Hub.
+  - Documentadas secoes de Data Lake, ETL, Data Warehouse, Data Mart e consultas SQL.
+  - Adicionada secao de evidencias de funcionamento com itens pendentes de validacao pratica.
+- Testes executados e resultados:
+  - Execucoes e validacoes finais: NAO EXECUTADAS (conforme orientacao atual).
+- Problemas encontrados:
+  - Nenhum bloqueio tecnico durante a elaboracao da documentacao.
+- Pendencias:
+  - Validar na pratica todos os itens de evidencia de funcionamento (API, PostgreSQL, Nginx, ETL, DW, Data Mart e pipeline remoto).
+  - Atualizar README com evidencias reais apos execucoes autorizadas (logs, resultados e status do pipeline).
+  - Consolidar fechamento da etapa somente apos validacao integral dos criterios finais de aceitacao.

@@ -1,0 +1,17 @@
+target/
+
+.idea/
+.vscode/
+*.iml
+
+.DS_Store
+Thumbs.db
+
+logs/
+*.log
+
+.env
+*.env
+
+mvnw
+mvnw.cmd
