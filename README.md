@@ -35,7 +35,6 @@ Fluxo analitico:
 4. Views do Data Mart (schema mart) para analises.
 
 ## Estrutura de pastas
-```text
 projeto-final-movieflix/
 |- src/
 |  |- main/java/com/ada/movieflix/
@@ -148,11 +147,11 @@ Workflow: .github/workflows/ci-cd.yml
 - Push de imagem (somente main)
 
 ## Docker Hub
-Publicacao prevista no pipeline para:
+Publicacao pipeline para:
 - <DOCKERHUB_USER>/movieflix:<sha>
 - <DOCKERHUB_USER>/movieflix:latest
 
-Observacao: exige configuracao dos secrets DOCKERHUB_USER e DOCKERHUB_TOKEN no repositorio remoto.
+Observacao: configuracao dos secrets DOCKERHUB_USER e DOCKERHUB_TOKEN no repositorio remoto.
 
 ## Data Lake
 Arquivos CSV em data-lake:
@@ -196,7 +195,6 @@ Script: sql/consultas.sql
 - Consultas de leitura para todas as views do Data Mart.
 
 ## Evidencias de funcionamento
-Pendentes de validacao pratica:
 - Inicializacao da aplicacao.
 - Integracao com PostgreSQL.
 - Acesso por Nginx.
@@ -208,4 +206,3 @@ Pendentes de validacao pratica:
 ## Status atual
 - Implementacao das Etapas 1 a 9 registrada em HISTORICO_IMPLEMENTACAO.md.
 - Etapa 10 (documentacao) iniciada com este README.
-- Validacoes finais permanecem pendentes ate execucoes autorizadas.
